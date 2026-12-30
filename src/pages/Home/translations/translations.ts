@@ -1,3 +1,5 @@
+import { company } from '../../../config/company'
+
 export const technologyStartDates: Record<string, string> = {
   reactjs: '2021-08-01',
   tailwindcss: '2023-02-01',
@@ -243,6 +245,32 @@ export const translations = {
     },
     footer: {
       backToTop: 'Back to top',
+      legalNav: 'Legal pages',
+      privacy: 'Privacy Policy',
+      dataDeletion: 'Data deletion',
+      terms: 'Terms of Use',
+    },
+    company: {
+      label: 'Company',
+      heading: 'Who is behind it.',
+      text: `${company.professionalName} is a software developer who provides services through the company ${company.legalName}, registered under CNPJ ${company.cnpj}, in ${company.city}.`,
+      services: [
+        {
+          title: 'Software development',
+          description:
+            'Custom websites, platforms and systems, from planning to deployment.',
+        },
+        {
+          title: 'WhatsApp customer service integration',
+          description:
+            "Connecting your company's number to the WhatsApp Business Platform, with a service inbox for your team, automations and chatbot.",
+        },
+      ],
+    },
+    notFound: {
+      heading: 'Page not found',
+      text: 'The address you opened does not exist or has moved.',
+      home: 'Go to the home page',
     },
   },
   pt: {
@@ -461,6 +489,32 @@ export const translations = {
     },
     footer: {
       backToTop: 'Voltar ao topo',
+      legalNav: 'Páginas legais',
+      privacy: 'Política de Privacidade',
+      dataDeletion: 'Exclusão de dados',
+      terms: 'Termos de Uso',
+    },
+    company: {
+      label: 'Empresa',
+      heading: 'Quem está por trás.',
+      text: `${company.professionalName} é desenvolvedor de software e presta serviços por meio da empresa ${company.legalName}, inscrita no CNPJ ${company.cnpj}, em ${company.city}.`,
+      services: [
+        {
+          title: 'Desenvolvimento de software',
+          description:
+            'Sites, plataformas e sistemas sob medida, do planejamento à publicação.',
+        },
+        {
+          title: 'Integração de atendimento via WhatsApp',
+          description:
+            'Conexão do número da sua empresa à WhatsApp Business Platform, com painel de atendimento para a equipe, automações e chatbot.',
+        },
+      ],
+    },
+    notFound: {
+      heading: 'Página não encontrada',
+      text: 'O endereço que você abriu não existe ou mudou de lugar.',
+      home: 'Ir para a página inicial',
     },
   },
 }

@@ -1,10 +1,10 @@
-import { useContext } from 'react'
+import { useContext, useEffect } from 'react'
 import { LanguageContext } from '../../contexts/LanguageContext'
 import { useScrollReveal } from '../../utils/useScrollReveal'
+import { CompanyPanel } from './components/CompanyPanel'
 import { ContactPanel } from './components/ContactPanel'
 import { ExperiencePanel } from './components/ExperiencePanel'
 import { FeedBackPanel } from './components/FeedBackPanel'
-import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { PortfolioPanel } from './components/PortfolioPanel'
 import { projects } from './components/PortfolioPanel/projectsData'
@@ -19,35 +19,42 @@ export function Home() {
 
   useScrollReveal()
 
+  // The browser may resolve "/#section" before React has rendered the target.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView()
+  }, [])
+
   return (
-    <>
-      <HomeContainer>
-        <Header />
+    <HomeContainer>
+      <Header />
 
-        <Section
-          id="projetos"
-          label={`${text.projects.label} · ${projects.length}`}
-        >
-          <PortfolioPanel />
-        </Section>
+      <Section
+        id="projetos"
+        label={`${text.projects.label} · ${projects.length}`}
+      >
+        <PortfolioPanel />
+      </Section>
 
-        <Section id="sobre" label={text['about-me'].label}>
-          <TechnologiesPanel />
-        </Section>
+      <Section id="sobre" label={text['about-me'].label}>
+        <TechnologiesPanel />
+      </Section>
 
-        <Section id="carreira" label={text.experiences.label}>
-          <ExperiencePanel />
-        </Section>
+      <Section id="carreira" label={text.experiences.label}>
+        <ExperiencePanel />
+      </Section>
 
-        <Section id="recomendacoes" label={text.feedbacks.label}>
-          <FeedBackPanel />
-        </Section>
+      <Section id="recomendacoes" label={text.feedbacks.label}>
+        <FeedBackPanel />
+      </Section>
 
-        <Section id="contato" label={text.contacts.label}>
-          <ContactPanel />
-        </Section>
-      </HomeContainer>
-      <Footer />
-    </>
+      <Section id="empresa" label={text.company.label}>
+        <CompanyPanel />
+      </Section>
+
+      <Section id="contato" label={text.contacts.label}>
+        <ContactPanel />
+      </Section>
+    </HomeContainer>
   )
 }

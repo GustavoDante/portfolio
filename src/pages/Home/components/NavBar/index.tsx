@@ -29,6 +29,7 @@ const observedSectionIds = [
   'sobre',
   'carreira',
   'recomendacoes',
+  'empresa',
   'contato',
 ]
 
@@ -64,7 +65,9 @@ export function NavBar() {
       const reachedBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 1
-      if (reachedBottom) setActiveId('contato')
+      if (reachedBottom && document.getElementById('contato')) {
+        setActiveId('contato')
+      }
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -96,7 +99,7 @@ export function NavBar() {
   return (
     <NavBarContainer>
       <NavBarInner>
-        <Logo href="#topo" onClick={closeMenu}>
+        <Logo href="/#topo" onClick={closeMenu}>
           Gustavo Dante
         </Logo>
 
@@ -104,7 +107,7 @@ export function NavBar() {
           {navItems.map((item) => (
             <NavLink
               key={item.id}
-              href={`#${item.id}`}
+              href={`/#${item.id}`}
               active={activeId === item.id}
               aria-current={activeId === item.id ? 'location' : undefined}
             >
@@ -128,7 +131,11 @@ export function NavBar() {
         <Sheet>
           <nav aria-label={text.sections}>
             {navItems.map((item) => (
-              <SheetLink key={item.id} href={`#${item.id}`} onClick={closeMenu}>
+              <SheetLink
+                key={item.id}
+                href={`/#${item.id}`}
+                onClick={closeMenu}
+              >
                 {text[item.key]}
                 <span aria-hidden="true">→</span>
               </SheetLink>

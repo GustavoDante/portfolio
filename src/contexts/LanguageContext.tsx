@@ -13,10 +13,17 @@ interface LanguageProviderProps {
   children: React.ReactNode
 }
 
+function readStoredLanguage(): Language {
+  if (typeof window === 'undefined') return 'pt'
+  return (sessionStorage.getItem('language') as Language) || 'pt'
+}
+
 export function LanguageProvider({ children }: LanguageProviderProps) {
-  const [language, setLanguage] = React.useState<Language>(
-    (sessionStorage.getItem('language') as Language) || 'pt',
-  )
+  const [language, setLanguage] = React.useState<Language>(readStoredLanguage)
+
+  React.useEffect(() => {
+    document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en'
+  }, [language])
 
   function setLanguageAndSave(language: Language) {
     sessionStorage.setItem('language', language)
